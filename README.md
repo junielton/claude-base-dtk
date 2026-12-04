@@ -60,6 +60,8 @@ Before anything is reported, every finding goes through the **`dtk-review-verifi
 
 `claim-verifier` and `link-finder` (`agents/`) are shared the same way: any skill that publishes statements or links uses them. `claim-verifier` tries to disprove each claim against its primary source and returns `confirmed | wrong | weak` with quoted evidence and a `Basis` (`primary | author-only | indirect`); `link-finder` proves that every page, file or PR a text mentions opens, checking GitHub links through `gh` so private repos work.
 
+`comment-analyst` and `plan-critic` (`agents/`) are the read-only half of answering a review: they have only Read, Grep and Glob, so they cannot edit or post. `comment-analyst` judges one review comment against the code and returns a verdict (`valid | partial | not-applicable | question | no-action | needs-decision`) with the change, the test and the point of the reply; `plan-critic` tries to break the resulting plan and returns objections with quoted evidence, or `none`.
+
 | Skill | Command | Description |
 |-------|---------|-------------|
 | **review** | `/dtk:review <PR#>` | Reviews your own PR via GitHub MCP — analyzes diff, checks against lessons learned, evaluates comments |
