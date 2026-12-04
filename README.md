@@ -114,7 +114,7 @@ Skills delegate reusable logic to scripts in `scripts/`, organized by domain. Sc
 
 | Directory | Scripts | Used by |
 |-----------|---------|---------|
-| `review/` | `project-context.sh`, `memory-manager.sh`, `lessons-loader.sh` | review, review-local, review-peer |
+| `review/` | `project-context.sh`, `memory-manager.sh`, `lessons-loader.sh`, `pr-threads.sh` | review, review-local, review-peer, address-review |
 | `lessons/` | `create-lesson.sh` | learn-from-review |
 | `dsqa/` | `capture-and-compare.mjs`, `deep-inspect.mjs`, `check-deps.sh`, `utils/color-utils.mjs` | dsqa, mockup-qa |
 | `adr/` | `next-number.sh` | adr |

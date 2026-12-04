@@ -1,0 +1,434 @@
+{
+  "data": {
+    "repository": {
+      "pullRequest": {
+        "reviewThreads": {
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": null
+          },
+          "nodes": [
+            {
+              "id": "PRRT_101",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "src/a.mjs",
+              "line": 42,
+              "originalLine": 42,
+              "opening": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "101",
+                    "author": {
+                      "__typename": "User",
+                      "login": "bo"
+                    },
+                    "body": "**CR:** fix this",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r101"
+                  }
+                ]
+              },
+              "comments": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "101",
+                    "author": {
+                      "__typename": "User",
+                      "login": "bo"
+                    },
+                    "body": "**CR:** fix this",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r101"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_102",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "src/a.mjs",
+              "line": 50,
+              "originalLine": 50,
+              "opening": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "102",
+                    "author": {
+                      "__typename": "User",
+                      "login": "bo"
+                    },
+                    "body": "Q: why a Map?",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r102"
+                  }
+                ]
+              },
+              "comments": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "102",
+                    "author": {
+                      "__typename": "User",
+                      "login": "bo"
+                    },
+                    "body": "Q: why a Map?",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r102"
+                  },
+                  {
+                    "fullDatabaseId": "152",
+                    "author": {
+                      "__typename": "User",
+                      "login": "ana"
+                    },
+                    "body": "Lookups by id.",
+                    "createdAt": "2026-12-01T11:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r152"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_103",
+              "isResolved": true,
+              "isOutdated": false,
+              "path": "src/a.mjs",
+              "line": 60,
+              "originalLine": 60,
+              "opening": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "103",
+                    "author": {
+                      "__typename": "User",
+                      "login": "bo"
+                    },
+                    "body": "CR: rename",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r103"
+                  }
+                ]
+              },
+              "comments": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "103",
+                    "author": {
+                      "__typename": "User",
+                      "login": "bo"
+                    },
+                    "body": "CR: rename",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r103"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_104",
+              "isResolved": false,
+              "isOutdated": true,
+              "path": "src/old.mjs",
+              "line": null,
+              "originalLine": 17,
+              "opening": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "104",
+                    "author": {
+                      "__typename": "User",
+                      "login": "bo"
+                    },
+                    "body": "Crash here",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r104"
+                  }
+                ]
+              },
+              "comments": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "104",
+                    "author": {
+                      "__typename": "User",
+                      "login": "bo"
+                    },
+                    "body": "Crash here",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r104"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_105",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "src/b.mjs",
+              "line": 5,
+              "originalLine": 5,
+              "opening": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "105",
+                    "author": {
+                      "__typename": "Bot",
+                      "login": "lint-helper"
+                    },
+                    "body": "Unused import.",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r105"
+                  }
+                ]
+              },
+              "comments": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "105",
+                    "author": {
+                      "__typename": "Bot",
+                      "login": "lint-helper"
+                    },
+                    "body": "Unused import.",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r105"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_106",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "src/b.mjs",
+              "line": 6,
+              "originalLine": 6,
+              "opening": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "106",
+                    "author": {
+                      "__typename": "User",
+                      "login": "cy"
+                    },
+                    "body": "FFT: shorter name",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r106"
+                  }
+                ]
+              },
+              "comments": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "106",
+                    "author": {
+                      "__typename": "User",
+                      "login": "cy"
+                    },
+                    "body": "FFT: shorter name",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r106"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_107",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "src/b.mjs",
+              "line": 7,
+              "originalLine": 7,
+              "opening": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "107",
+                    "author": {
+                      "__typename": "User",
+                      "login": "bo"
+                    },
+                    "body": "Q: is this cached?",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r107"
+                  }
+                ]
+              },
+              "comments": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "107",
+                    "author": {
+                      "__typename": "User",
+                      "login": "bo"
+                    },
+                    "body": "Q: is this cached?",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r107"
+                  },
+                  {
+                    "fullDatabaseId": "157",
+                    "author": {
+                      "__typename": "User",
+                      "login": "cy"
+                    },
+                    "body": "Delete the cache instead.",
+                    "createdAt": "2026-12-01T11:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r157"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_108",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "src/b.mjs",
+              "line": 8,
+              "originalLine": 8,
+              "opening": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "108",
+                    "author": null,
+                    "body": "Q&A page leaks.",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r108"
+                  }
+                ]
+              },
+              "comments": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "108",
+                    "author": null,
+                    "body": "Q&A page leaks.",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r108"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_109",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "src/b.mjs",
+              "line": 9,
+              "originalLine": 9,
+              "opening": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "109",
+                    "author": {
+                      "__typename": "User",
+                      "login": "ana"
+                    },
+                    "body": "Not sure about this one.",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r109"
+                  }
+                ]
+              },
+              "comments": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "109",
+                    "author": {
+                      "__typename": "User",
+                      "login": "ana"
+                    },
+                    "body": "Not sure about this one.",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r109"
+                  },
+                  {
+                    "fullDatabaseId": "159",
+                    "author": {
+                      "__typename": "User",
+                      "login": "dee"
+                    },
+                    "body": "**CR**: close the file",
+                    "createdAt": "2026-12-01T11:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r159"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_110",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "src/b.mjs",
+              "line": 10,
+              "originalLine": 10,
+              "opening": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "110",
+                    "author": {
+                      "__typename": "User",
+                      "login": "bo"
+                    },
+                    "body": "CR: check null",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r110"
+                  }
+                ]
+              },
+              "comments": {
+                "nodes": [
+                  {
+                    "fullDatabaseId": "110",
+                    "author": {
+                      "__typename": "User",
+                      "login": "bo"
+                    },
+                    "body": "CR: check null",
+                    "createdAt": "2026-12-01T10:00:00Z",
+                    "state": "SUBMITTED",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r110"
+                  },
+                  {
+                    "fullDatabaseId": "160",
+                    "author": {
+                      "__typename": "User",
+                      "login": "ana"
+                    },
+                    "body": "unsent draft",
+                    "createdAt": "2026-12-01T11:00:00Z",
+                    "state": "PENDING",
+                    "url": "https://github.com/acme/shop/pull/7#discussion_r160"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
