@@ -1,0 +1,56 @@
+{
+  "data": {
+    "repository": {
+      "pullRequest": {
+        "comments": {
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": null
+          },
+          "nodes": [
+            {
+              "fullDatabaseId": "300",
+              "author": {
+                "__typename": "User",
+                "login": "ana"
+              },
+              "body": "Ready for review.",
+              "createdAt": "2026-12-01T07:00:00Z",
+              "url": "https://github.com/acme/shop/pull/7#issuecomment-300"
+            },
+            {
+              "fullDatabaseId": "301",
+              "author": {
+                "__typename": "User",
+                "login": "bo"
+              },
+              "body": "Can this also export XLSX?",
+              "createdAt": "2026-12-01T10:00:00Z",
+              "url": "https://github.com/acme/shop/pull/7#issuecomment-301"
+            },
+            {
+              "fullDatabaseId": "302",
+              "author": {
+                "__typename": "Bot",
+                "login": "deploy-helper"
+              },
+              "body": "Preview deployed.",
+              "createdAt": "2026-12-01T10:00:00Z",
+              "url": "https://github.com/acme/shop/pull/7#issuecomment-302"
+            },
+            {
+              "fullDatabaseId": "303",
+              "author": {
+                "__typename": "User",
+                "login": "ana"
+              },
+              "body": "Done.\n\n<!-- dtk:address-review re:review-201 -->",
+              "createdAt": "2026-12-01T12:00:00Z",
+              "url": "https://github.com/acme/shop/pull/7#issuecomment-303"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

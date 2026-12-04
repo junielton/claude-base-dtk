@@ -1,0 +1,14 @@
+{
+  "number": 7,
+  "url": "https://github.com/acme/shop/pull/7",
+  "state": "OPEN",
+  "author": {
+    "id": "U_1",
+    "is_bot": false,
+    "login": "ana",
+    "name": "Ana"
+  },
+  "headRefName": "feature/export",
+  "headRefOid": "0123456789abcdef0123456789abcdef01234567",
+  "baseRefName": "main"
+}
