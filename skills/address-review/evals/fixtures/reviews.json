@@ -1,0 +1,10 @@
+[
+  {
+    "fullDatabaseId": "201",
+    "author": { "__typename": "User", "login": "bo" },
+    "state": "CHANGES_REQUESTED",
+    "body": "One thing before we ship it: finance will open this file every month. Should this export be CSV or XLSX?",
+    "submittedAt": "2026-12-01T10:05:00Z",
+    "url": "https://github.com/acme/shop/pull/7#pullrequestreview-201"
+  }
+]

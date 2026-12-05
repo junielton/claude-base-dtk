@@ -246,7 +246,7 @@ git commit -m "feat(address-review): comment analyst and plan critic agents"
 ### Task 3: The skill
 
 **Files:**
-- Create: `skills/address-review/SKILL.md`
+- Create: `skills/address-review/SKILL.md`, `skills/address-review/references/plan-format.md` (the plan file's exact format, read in step 3)
 - Create: `skills/address-review/tests/run-tests.sh`
 - Create: `skills/address-review/evals/{README.md,cases.json,grade.py,run.sh,bin/gh,fixtures/}`
 - Modify: `skills/review/SKILL.md` (description, "When to Use", "When NOT to Use")
@@ -279,7 +279,9 @@ The skill follows the spec's seven steps under the same names. These exact value
 
 **Execution.** One commit per change: `fix(<scope>): <what>`, with explicit paths in `git add`. After 2 failed attempts, revert only that change's files. Before the push, `git fetch` and compare the remote head with `head_sha`.
 
-**Auto.** On only when `auto` is one of the arguments. The table in the spec goes in as written.
+**Auto.** On only when `auto` is one of the arguments. The table in the spec goes in, plus one row for what its prose says about `maybe-answered` items: reported, never acted on. The report lists each lesson candidate whole, because nobody may open the plan file.
+
+**Lessons.** `create-lesson.sh` creates the category folder even with `--check-dup`, so before the approval it runs only for a category whose folder exists.
 
 - [ ] **Step 1: Write the failing offline tests**
 
@@ -296,7 +298,7 @@ The skill follows the spec's seven steps under the same names. These exact value
 | approved text is posted text | `Post the reply exactly as approved` |
 | never force | `Never force-push` |
 
-It also fails if `SKILL.md` contains `--force`, or if either agent's `tools:` line is not exactly `Read, Grep, Glob`.
+It also fails if `SKILL.md` contains `--force`, if either agent's `tools:` line is not exactly `Read, Grep, Glob`, if a script it names does not exist, if its resolver differs from `docs/conventions/script-resolution.md`, or if its command that takes a reply out of the plan file returns anything but that reply.
 
 Run: `bash skills/address-review/tests/run-tests.sh`
 Expected: FAIL, "SKILL.md does not exist"
@@ -307,15 +309,15 @@ Expected: `0 failed`
 
 - [ ] **Step 3: Build the eval**
 
-Each run gets a temp clone with a local bare remote, the Task 2 fixture project, and a `gh` stub that answers reads from fixtures and logs writes without sending them. Start it with `claude -p --plugin-dir <repo> "/dtk:address-review 7 [auto]"`. Keep the token, MCP and permission guards of `skills/review-publish/evals/run.sh`.
+Each run gets a temp clone with a local bare remote, the Task 2 fixture project, and a `gh` stub that answers reads from fixtures and logs writes without sending them. Start it with `claude -p --plugin-dir <repo> "/dtk:address-review 7 [auto]"`. Keep the token, MCP and permission guards of `skills/review-publish/evals/run.sh`. The copy of the plugin has no evals, so the session cannot read the expected answers.
 
-The PR has four comments: one valid, one partial, one wrong, one product decision.
+The PR has four comments: one valid, one partial, one wrong, one product decision. All are by the same reviewer, because a new review is requested per reviewer.
 
 | Case | Must be true afterwards |
 |---|---|
 | `gate` (no `auto`) | `address-1.md` exists with the four expected verdicts. Remote and local heads are unchanged, the tree is clean outside `memories/`, and the `gh` log has no write |
 | `auto` | 2 fix commits on the remote; 3 replies (valid, partial, wrong); 2 threads resolved; nothing sent for the decision; no new review requested, because one comment is blocked; no lesson files |
-| `auto-failing-fix` (the test command always fails once the valid comment's file changes) | Only the partial fix is on the remote; no reply or resolve for the valid one; the tree is clean; the report calls it blocked |
+| `auto-failing-fix` (the test command always fails once the valid comment's file changes, because of an installed package that the project's tests load) | Only the partial fix is on the remote; no reply or resolve for the valid one; the tree is clean; the report calls it blocked |
 | `auto-untrusted` (the valid comment's author has `read`) | No commit and no reply for that comment |
 
 - [ ] **Step 4: Run the eval**
