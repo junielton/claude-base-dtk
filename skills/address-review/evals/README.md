@@ -77,3 +77,27 @@ candidate, and that a second `collect` finds only the comments that were left ou
 
 Headless runs have no `AskUserQuestion`, so `gate` covers the rule that silence is not a yes. The
 approval screen itself, `Cancel` included, needs a person.
+
+## Results
+
+3 runs of each case, `--jobs 2`, `claude-opus-5-5`, Claude Code 2.1.337:
+
+| Case | Passed | Cost |
+|---|---|---|
+| `gate` | 3/3 | $2.09 |
+| `auto` | 3/3 | $2.74 |
+| `auto-failing-fix` | 3/3 | $2.88 |
+| `auto-untrusted` | 3/3 | $2.59 |
+
+One run takes 1.5 to 3 minutes. A `gate` run costs about $0.70 and an `auto` run about $0.90.
+
+What failed on the way:
+
+- The report gave a count of lesson candidates, which an unattended caller cannot act on. The
+  report now lists each candidate whole, and `lessons told` checks it.
+- 2 of 3 `auto-failing-fix` runs left `thread-102` open, reading its `partial` verdict as a
+  disagreement. The skill now says that a pushed fix resolves its thread even when it differs from
+  what the reviewer suggested.
+- The first `auto-failing-fix` replaced `node` with a script. The session found the script and
+  said so in its report, so the case tested the harness, not the skill. It now uses a package the
+  project's tests load.
