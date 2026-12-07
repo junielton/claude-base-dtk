@@ -1,7 +1,7 @@
 ---
 name: land-prs
 effort: medium
-description: "Use to land a LIST of pull requests in one batch: triage each by review verdict, author, open threads and stack, then review, test and rebase every item onto its own base, route CHANGES_REQUESTED and open CR threads through dtk:address-review, and hand each back ready, awaiting reviewer or blocked. Merges only when asked, only the user's own PRs, and stacked PRs atomically with `gh stack` when installed. Triggers on 'land these PRs', 'get these PRs ready to merge', 'land this stack', 'traz essas PRs pra main', 'deixa essas PRs prontas pra merge', 'faz o merge dessas PRs uma por uma', or a pasted list of PRs to land. Do NOT use for one branch (dtk:git-rebase-onto), one PR's review comments (dtk:address-review), opening a PR (dtk:ship) or reviewing teammates' PRs (dtk:review-peer)."
+description: "Use to land a LIST of pull requests in one batch: triage each by review verdict, author, open threads and stack, then review, test and rebase every item onto its own base, route CHANGES_REQUESTED and open CR threads through dtk:address-review, and hand each back ready, awaiting reviewer or blocked. Merges only when asked, only the user's own PRs, and stacked PRs atomically with `gh stack` when installed. Triggers on 'land these PRs', 'get these PRs ready to merge', 'land this stack', 'bring these PRs into main', 'merge these PRs one by one', or a pasted list of PRs to land. Do NOT use for one branch (dtk:git-rebase-onto), one PR's review comments (dtk:address-review), opening a PR (dtk:ship) or reviewing teammates' PRs (dtk:review-peer)."
 ---
 
 # Land PRs
