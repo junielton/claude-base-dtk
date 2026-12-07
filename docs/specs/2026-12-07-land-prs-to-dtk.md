@@ -26,7 +26,7 @@ atomic merge on 2026-12-07.
 
 ## Anti-goals
 
-- Anything personal shipped in dtk (names, logins, private skills, Harnu/Capy-only
+- Anything personal shipped in dtk (names, logins, private skills, session-manager-only
   verbs as a hard requirement). dtk is English and white-label.
 - Making `gh-stack` a hard requirement.
 
@@ -43,12 +43,12 @@ atomic merge on 2026-12-07.
 
 | Today | In dtk |
 |---|---|
-| `author.login == junielton` | the authenticated user (`gh api user --jq .login`) |
-| `juni-vox` | `scripts/review/voice-resolver.sh` (fallback: neutral wording) |
-| `mcp__capy__*` / `/loop 5m /harnu:mission` | generic: one agent per item with an isolated worktree; Harnu verbs only as "if available" |
-| `spd-say "reconcile done"` | notify chain: `say` → `spd-say` → `notify-send` → printed line |
+| a hardcoded author login | the authenticated user (`gh api user --jq .login`) |
+| a personal voice skill | `scripts/review/voice-resolver.sh` (fallback: neutral wording) |
+| tool-specific orchestration verbs and a fixed monitoring loop | generic: one agent per item with an isolated worktree; Harnu verbs only as "if available" |
+| a single hardcoded TTS command | the notify chain `address-review` uses: `say`, then a Linux speech command, then `notify-send`, then a printed line |
 | Laravel `docker inspect laravel.test` check | generic rule: assert the test environment mounts THIS worktree; the Laravel command as an example |
-| "Junielton asked…", "his standing preference" | neutral wording |
+| first-person references to the skill's original owner | neutral wording |
 | `address-review`, `learn-from-review`, `git-rebase-onto`, `report-back` | `dtk:` prefixed names |
 
 `LESSONS.md` moves too, with PR numbers and branch names replaced by neutral
