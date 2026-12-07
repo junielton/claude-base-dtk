@@ -46,6 +46,12 @@ jobs:
       - name: pr-story tests
         run: bash skills/pr-story/tests/run-tests.sh
 
+      - name: review script tests
+        run: bash scripts/review/tests/run-tests.sh
+
+      - name: address-review tests
+        run: bash skills/address-review/tests/run-tests.sh
+
       - name: design-panel tests
         run: node --test "$SCRIPTS_DIR"/design-panel/tests/*.test.mjs
 

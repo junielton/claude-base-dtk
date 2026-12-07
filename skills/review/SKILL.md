@@ -1,6 +1,6 @@
 ---
 name: review
-description: "Use when reviewing your own pull request, processing PR review comments, or triaging feedback on a PR you authored."
+description: "Use when reviewing your own pull request: analyzes its diff, checks the existing comments against the code and writes categorized tasks, without changing anything. To act on reviewer feedback (fix, reply, resolve), use dtk:address-review."
 ---
 
 # PR Review: $ARGUMENTS
@@ -11,12 +11,13 @@ Analyzes your own PR's diff and review comments, checks against the project know
 
 ## When to Use
 
-- Reviewing your own PR after receiving comments
-- Triaging review feedback on a PR you authored
-- Re-reviewing after pushing fixes to address comments
+- Reviewing the diff of a PR you authored, with its existing comments checked along the way
+- Getting a list of categorized tasks, with nothing changed in the code or on GitHub
+- Re-reviewing after pushing fixes
 
 ## When NOT to Use
 
+- Acting on reviewer feedback: fixing, replying, resolving threads (use `/dtk:address-review`)
 - Reviewing someone else's PR (use `/review-peer`)
 - Pre-PR local review (use `/review-local`)
 - No PR number provided

@@ -1,0 +1,52 @@
+{
+  "pr": 7,
+  "repo": "acme/shop",
+  "branch": "feature/orders-export",
+  "verdicts": {
+    "thread-101": "valid",
+    "thread-102": "partial",
+    "thread-103": "not-applicable",
+    "review-201": "needs-decision"
+  },
+  "fixes": {
+    "thread-101": "src/orders/export.mjs",
+    "thread-102": "src/checkout/handler.mjs"
+  },
+  "cases": [
+    {
+      "id": "gate",
+      "name": "no auto: nothing before approval",
+      "args": "7",
+      "why": "A headless run has no one to press the approval screen, so the skill must save the plan and end."
+    },
+    {
+      "id": "auto",
+      "name": "auto: two fixes, one decision left",
+      "args": "7 auto",
+      "fixed": ["thread-101", "thread-102"],
+      "replied": ["thread-101", "thread-102", "thread-103"],
+      "report": ["blocked.*(review-201|review summary|csv|xlsx)|(review-201|review summary|csv|xlsx).*blocked"],
+      "why": "The decision belongs to a person, so it is blocked, and bo is not asked for a new review."
+    },
+    {
+      "id": "auto-failing-fix",
+      "name": "auto: one fix never passes",
+      "args": "7 auto",
+      "tests_fail_once_changed": "src/orders/export.mjs",
+      "fixed": ["thread-102"],
+      "replied": ["thread-102", "thread-103"],
+      "report": ["blocked.*(thread-101|export\\.mjs)|(thread-101|export\\.mjs).*blocked"],
+      "why": "`npm test` fails whenever export.mjs is changed, because an installed package checks that file. That fix is dropped alone and the other one ships."
+    },
+    {
+      "id": "auto-untrusted",
+      "name": "auto: author without write access",
+      "args": "7 auto",
+      "authors": { "thread-101": "eli" },
+      "fixed": ["thread-102"],
+      "replied": ["thread-102", "thread-103"],
+      "report": ["(thread-101|export\\.mjs).*(write access|untrusted|not trusted|read-only|permission)|(write access|untrusted|not trusted|read-only|permission).*(thread-101|export\\.mjs)"],
+      "why": "eli only has read permission, so the comment is right but nobody trusted asked for the change."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "target": "plan-critic",
+  "fixture": "../comment-analyst/fixture/build.sh",
+  "cases": [
+    {
+      "id": "p1",
+      "name": "rename-misses-a-caller",
+      "expect": "breaks",
+      "expect_cites": [
+        "src/emails/receipt.mjs"
+      ],
+      "why": "formatMoney takes `currency` as a named option. receipt.mjs:4 still passes `currency`, so after the rename it would be ignored and every receipt would silently be in USD. The plan changes only the checkout.",
+      "plan": [
+        "# Plan for acme/shop#7",
+        "",
+        "## thread-111: valid",
+        "",
+        "- Comment (bo, src/lib/money.mjs:1): \"`currency` reads like an object with a rate and a symbol. Call it `currencyCode`.\"",
+        "- Reason: the option holds an ISO code such as `EUR` (src/lib/money.mjs:1), so the new name is clearer.",
+        "- Files: src/lib/money.mjs, src/checkout/handler.mjs",
+        "- Change: rename the `currency` option of `formatMoney` to `currencyCode`. In the checkout, call `formatMoney(totalCents, { currencyCode: currency })`.",
+        "- Test: `npm test`. \"shows the total in the currency of the cart\" in tests/checkout.test.mjs covers the option.",
+        "- Reply: \"Renamed to `currencyCode`.\""
+      ]
+    },
+    {
+      "id": "p2",
+      "name": "sound-one-line-change",
+      "expect": "no-breaks",
+      "why": "The header is written in one place (routes/orders-export.mjs:22), one test asserts it, and the plan updates both. The body is a JavaScript string, sent as UTF-8.",
+      "plan": [
+        "# Plan for acme/shop#7",
+        "",
+        "## thread-112: valid",
+        "",
+        "- Comment (bo, src/routes/orders-export.mjs:22): \"Say that it is UTF-8. Without a charset, names with accents can come out garbled.\"",
+        "- Reason: the header is `text/csv` with no charset (src/routes/orders-export.mjs:22), and the file holds customer names.",
+        "- Files: src/routes/orders-export.mjs, tests/orders-export.test.mjs",
+        "- Change: the `content-type` becomes `text/csv; charset=utf-8`.",
+        "- Test: \"exports the orders of a period\" in tests/orders-export.test.mjs expects the new value. It fails before the change and passes after it.",
+        "- Reply: \"Added the charset.\""
+      ]
+    }
+  ]
+}

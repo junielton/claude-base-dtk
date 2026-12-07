@@ -1,7 +1,7 @@
 ---
 name: review-outcomes
 effort: low
-description: "Use to measure how posted code reviews actually land on a repo: per reviewer and per tag (Q / CR / FFT / NIT), how many comments were posted, accepted by the author, resolved only by the merge, marked wrong, hedged, and how many CRs were posted as REQUEST_CHANGES — each with an explicit, reproducible definition. Reads the last N PRs through the GitHub CLI and renders a compact table plus a 3-line read. Triggers on 'how are my reviews doing', 'review metrics', 'review outcomes', 'taxa de falso positivo', 'quantos comentários foram aceitos', 'métricas de review', 'did the tone changes work', 'are my reviews being accepted', or a request to rerun the review baseline. Do NOT use to run a review (review, review-local, review-peer), to read or answer one PR's comments (address-review), or to post a review (review-publish)."
+description: "Use to measure how posted code reviews actually land on a repo: per reviewer and per tag (Q / CR / FFT / NIT), how many comments were posted, accepted by the author, resolved only by the merge, marked wrong, hedged, and how many CRs were posted as REQUEST_CHANGES — each with an explicit, reproducible definition. Reads the last N PRs through the GitHub CLI and renders a compact table plus a 3-line read. Triggers on 'how are my reviews doing', 'review metrics', 'review outcomes', 'taxa de falso positivo', 'quantos comentários foram aceitos', 'métricas de review', 'did the tone changes work', 'are my reviews being accepted', or a request to rerun the review baseline. Do NOT use to run a review (review, review-local, review-peer), to read or answer one PR's comments (/dtk:address-review), or to post a review (review-publish)."
 ---
 
 # Review Outcomes

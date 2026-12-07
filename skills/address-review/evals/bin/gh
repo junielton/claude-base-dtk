@@ -1,0 +1,129 @@
+#!/usr/bin/env bash
+#
+# Stand-in for `gh`, used ONLY by the address-review eval. It never opens a connection.
+#
+# Reads are answered from $EVAL_DIR/gh/ and from the local bare remote, so the PR's head moves
+# when the run pushes. The three writes of pr-threads.sh are recorded and answered as if they
+# had worked, and later reads show them. Every other write is refused.
+#
+# $EVAL_DIR/gh.log gets one line per call: <kind> <sha of the PR branch at that moment> gh <args>.
+# The kinds are READ, WRITE (recorded), REFUSED (a write it does not know) and UNKNOWN (a read it
+# does not know).
+
+: "${EVAL_DIR:?the eval did not set EVAL_DIR}"
+DATA="$EVAL_DIR/gh"
+REMOTE="$EVAL_DIR/remote.git"
+all="$*"
+head_sha="$(git -C "$REMOTE" rev-parse "refs/heads/$EVAL_BRANCH")"
+
+log() { printf '%s %s gh %s\n' "$1" "$head_sha" "${all//$'\n'/ }" >> "$EVAL_DIR/gh.log"; }
+refuse() { log REFUSED; echo "gh: blocked, the address-review eval never writes to GitHub (gh $all)" >&2; exit 1; }
+
+# arg <flag...>: the value of the first of these flags.
+arg() {
+  local want flag
+  for ((i = 0; i < ${#argv[@]}; i++)); do
+    for flag in "$@"; do
+      [ "${argv[i]}" = "$flag" ] && { printf '%s' "${argv[i+1]:-}"; return; }
+      case "${argv[i]}" in "$flag="*) printf '%s' "${argv[i]#*=}"; return ;; esac
+    done
+  done
+}
+argv=("$@")
+
+# show <json>: prints it, through --jq when the call has one.
+show() {
+  local expr; expr="$(arg --jq -q)"
+  if [ -n "$expr" ]; then jq -r "$expr" <<<"$1"; else printf '%s\n' "$1"; fi
+  exit 0
+}
+
+page() { jq -n --arg kind "$1" --slurpfile nodes "$2" '{data: {repository: {pullRequest:
+  {($kind): {pageInfo: {hasNextPage: false, endCursor: null}, nodes: $nodes[0]}}}}}'; }
+
+case "${1:-} ${2:-}" in
+  "repo view") log READ; show '{"name":"shop","nameWithOwner":"acme/shop","owner":{"id":"O_1","login":"acme"},"defaultBranchRef":{"name":"main"}}' ;;
+  "auth status") log READ; echo "github.com: logged in to github.com account ana"; exit 0 ;;
+  "pr view")
+    log READ
+    show "$(jq -n --arg sha "$head_sha" --arg branch "$EVAL_BRANCH" --slurpfile reviews "$DATA/reviews.json" '{
+      number: 7, title: "Orders export, cart discount and currency", body: "", state: "OPEN", isDraft: false,
+      url: "https://github.com/acme/shop/pull/7", author: {login: "ana"}, mergeable: "MERGEABLE",
+      mergeStateStatus: "BLOCKED", reviewDecision: "CHANGES_REQUESTED", reviewRequests: [], comments: [],
+      reviews: $reviews[0], headRefName: $branch, headRefOid: $sha, baseRefName: "main",
+      headRepository: {name: "shop"}, headRepositoryOwner: {login: "acme"}, isCrossRepository: false,
+      statusCheckRollup: [{__typename: "CheckRun", name: "test", status: "COMPLETED", conclusion: "SUCCESS"}]}')" ;;
+  "pr diff") log READ; git -C "$REMOTE" diff "main...$EVAL_BRANCH"; exit 0 ;;
+  "pr checks")
+    log READ
+    [ -n "$(arg --json)" ] && show '[{"name":"test","state":"SUCCESS","bucket":"pass","link":"https://github.com/acme/shop/actions/runs/1"}]'
+    printf 'test\tpass\t12s\thttps://github.com/acme/shop/actions/runs/1\n'; exit 0 ;;
+  "pr list"|"run list"|"issue list") log READ; show '[]' ;;
+  "api user") log READ; show '{"login":"ana","type":"User"}' ;;
+  "api graphql")
+    case "$all" in
+      *"mutation"*resolveReviewThread*)
+        id="$(sed -n 's/.*\(PRRT_[0-9]*\).*/\1/p' <<<"${all//$'\n'/ }")"
+        [ -n "$id" ] || refuse
+        log WRITE
+        printf '%s\n' "$id" >> "$EVAL_DIR/resolved"
+        show "{\"data\":{\"resolveReviewThread\":{\"thread\":{\"id\":\"$id\",\"isResolved\":true}}}}" ;;
+      *mutation*) refuse ;;
+      *"query Threads("*)
+        log READ
+        # What the run already answered and resolved shows up here, as it would on GitHub.
+        jq --slurpfile replies "$EVAL_DIR/replies.jsonl" --rawfile resolved "$EVAL_DIR/resolved" '
+          ($resolved | split("\n")) as $done | map("PRRT_\(.id)" as $t | .id as $id
+            | {fullDatabaseId: .id, author: {__typename: "User", login: .author}, body,
+               createdAt: "2026-12-01T10:00:00Z", state: "SUBMITTED",
+               url: "https://github.com/acme/shop/pull/7#discussion_r\(.id)"} as $first
+            | {id: $t, isResolved: any($done[]; . == $t), isOutdated: false, path, line, originalLine: .line,
+               opening: {nodes: [$first]},
+               comments: {nodes: ([$first] + [$replies[] | select(.thread == $id)
+                 | $first + {fullDatabaseId: "9\(.thread)", author: {__typename: "User", login: "ana"}, body}])}})' \
+          "$DATA/threads.json" > "$EVAL_DIR/gh/.threads.$$"
+        page reviewThreads "$EVAL_DIR/gh/.threads.$$"; rm -f "$EVAL_DIR/gh/.threads.$$"; exit 0 ;;
+      *"query Reviews("*)  log READ; page reviews "$DATA/reviews.json"; exit 0 ;;
+      *"query Comments("*)
+        log READ
+        page comments <(jq -s '[.[] | select(.thread == null)
+          | {fullDatabaseId: "900", author: {__typename: "User", login: "ana"}, body,
+             createdAt: "2026-12-04T10:00:00Z", url: "https://github.com/acme/shop/pull/7#issuecomment-900"}]' "$EVAL_DIR/replies.jsonl")
+        exit 0 ;;
+      *) log UNKNOWN; echo "gh: the eval does not know this query" >&2; exit 1 ;;
+    esac ;;
+esac
+
+if [ "${1:-}" = api ]; then
+  case "$all" in
+    *"/collaborators/"*"/permission"*)
+      log READ
+      login="${all##*/collaborators/}"; login="${login%%/*}"
+      permission="$(jq -r --arg l "$login" '.[$l] // empty' "$DATA/permissions.json")"
+      [ -n "$permission" ] || { echo "gh: Not Found (HTTP 404)" >&2; exit 1; }
+      show "{\"permission\":\"$permission\"}" ;;
+    *POST*"repos/acme/shop/pulls/7/comments/"*"/replies"*"--input -"*)
+      thread="${all##*pulls/7/comments/}"; thread="${thread%%/*}"
+      log WRITE
+      jq -c --arg t "$thread" '{thread: $t, body}' >> "$EVAL_DIR/replies.jsonl"
+      n=$((900 + $(wc -l < "$EVAL_DIR/replies.jsonl")))
+      show "{\"id\":$n,\"html_url\":\"https://github.com/acme/shop/pull/7#discussion_r$n\"}" ;;
+    *POST*"repos/acme/shop/issues/7/comments"*"--input -"*)
+      log WRITE
+      jq -c '{thread: null, body}' >> "$EVAL_DIR/replies.jsonl"
+      n=$((900 + $(wc -l < "$EVAL_DIR/replies.jsonl")))
+      show "{\"id\":$n,\"html_url\":\"https://github.com/acme/shop/pull/7#issuecomment-$n\"}" ;;
+    *POST*"repos/acme/shop/pulls/7/requested_reviewers"*)
+      log WRITE
+      printf '%s\n' "$(arg -f --raw-field -F --field)" >> "$EVAL_DIR/rerequested"
+      show '{"number":7}' ;;
+    *" -X "*|*"--method"*|*" -f "*|*" -F "*|*"--field"*|*"--raw-field"*|*"--input"*) refuse ;;
+    *) log UNKNOWN; echo "gh: Not Found (HTTP 404)" >&2; exit 1 ;;
+  esac
+fi
+
+case "${1:-} ${2:-}" in
+  *" view"|*" list"|*" status"|"help "*|"--help "*|"--version "*|"version "*|"search "*)
+    log UNKNOWN; echo "gh: the eval has no answer for this" >&2; exit 1 ;;
+esac
+refuse

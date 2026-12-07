@@ -1,0 +1,93 @@
+{
+  "data": {
+    "repository": {
+      "pullRequest": {
+        "reviews": {
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": null
+          },
+          "nodes": [
+            {
+              "fullDatabaseId": "201",
+              "author": {
+                "__typename": "User",
+                "login": "bo"
+              },
+              "state": "CHANGES_REQUESTED",
+              "body": "Two things to fix before this ships.",
+              "submittedAt": "2026-12-01T10:00:00Z",
+              "url": "https://github.com/acme/shop/pull/7#pullrequestreview-201"
+            },
+            {
+              "fullDatabaseId": "200",
+              "author": {
+                "__typename": "User",
+                "login": "bo"
+              },
+              "state": "APPROVED",
+              "body": "",
+              "submittedAt": "2026-12-01T08:00:00Z",
+              "url": "https://github.com/acme/shop/pull/7#pullrequestreview-200"
+            },
+            {
+              "fullDatabaseId": "202",
+              "author": {
+                "__typename": "User",
+                "login": "bo"
+              },
+              "state": "COMMENTED",
+              "body": "",
+              "submittedAt": "2026-12-01T10:30:00Z",
+              "url": "https://github.com/acme/shop/pull/7#pullrequestreview-202"
+            },
+            {
+              "fullDatabaseId": "203",
+              "author": {
+                "__typename": "User",
+                "login": "dee"
+              },
+              "state": "PENDING",
+              "body": "Half-written thoughts.",
+              "submittedAt": null,
+              "url": "https://github.com/acme/shop/pull/7#pullrequestreview-203"
+            },
+            {
+              "fullDatabaseId": "204",
+              "author": {
+                "__typename": "Bot",
+                "login": "lint-helper"
+              },
+              "state": "COMMENTED",
+              "body": "## Review overview",
+              "submittedAt": "2026-12-01T10:00:00Z",
+              "url": "https://github.com/acme/shop/pull/7#pullrequestreview-204"
+            },
+            {
+              "fullDatabaseId": "205",
+              "author": {
+                "__typename": "User",
+                "login": "cy"
+              },
+              "state": "APPROVED",
+              "body": "",
+              "submittedAt": "2026-12-01T10:00:00Z",
+              "url": "https://github.com/acme/shop/pull/7#pullrequestreview-205"
+            },
+            {
+              "fullDatabaseId": "206",
+              "author": {
+                "__typename": "User",
+                "login": "ana"
+              },
+              "state": "COMMENTED",
+              "body": "Replying to my own PR.",
+              "submittedAt": "2026-12-01T11:00:00Z",
+              "url": "https://github.com/acme/shop/pull/7#pullrequestreview-206"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "101", "author": "bo", "path": "src/orders/export.mjs", "line": 10,
+    "body": "CR: this runs one query per order, so a month with 5,000 orders is 5,000 round trips. Load the customers in one query."
+  },
+  {
+    "id": "102", "author": "bo", "path": "src/checkout/handler.mjs", "line": 12,
+    "body": "CR: `discountPercent` comes straight from the body and nothing checks it. 150 makes the total negative. Make `applyDiscount` throw a RangeError unless percent is between 0 and 100."
+  },
+  {
+    "id": "103", "author": "bo", "path": "src/orders/export.mjs", "line": 5,
+    "body": "CR: `from` and `to` are never validated. Whatever is in the query string goes straight into the query."
+  }
+]

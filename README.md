@@ -60,16 +60,19 @@ Before anything is reported, every finding goes through the **`dtk-review-verifi
 
 `claim-verifier` and `link-finder` (`agents/`) are shared the same way: any skill that publishes statements or links uses them. `claim-verifier` tries to disprove each claim against its primary source and returns `confirmed | wrong | weak` with quoted evidence and a `Basis` (`primary | author-only | indirect`); `link-finder` proves that every page, file or PR a text mentions opens, checking GitHub links through `gh` so private repos work.
 
+`comment-analyst` and `plan-critic` (`agents/`) are the read-only half of answering a review: they have only Read, Grep and Glob, so they cannot edit or post. `comment-analyst` judges one review comment against the code and returns a verdict (`valid | partial | not-applicable | question | no-action | needs-decision`) with the change, the test and the point of the reply; `plan-critic` tries to break the resulting plan and returns objections with quoted evidence, or `none`.
+
 | Skill | Command | Description |
 |-------|---------|-------------|
-| **review** | `/dtk:review <PR#>` | Reviews your own PR via GitHub MCP — analyzes diff, checks against lessons learned, evaluates comments |
+| **review** | `/dtk:review <PR#>` | Reviews your own PR via GitHub MCP — analyzes diff, checks against lessons learned, evaluates comments, and writes tasks without changing anything |
 | **review-local** | `/dtk:review-local [base]` | Reviews all changes on current branch vs base (default: `main`) — works before opening a PR |
 | **review-peer** | `/dtk:review-peer <PR#>` | Reviews someone else's PR and saves the report — an executive TL;DR with the critical facts (cost, risk, unproven claims), then blocking/non-blocking/questions, each verified before it is written |
 | **review-publish** | `/dtk:review-publish <PR#>` | Turns the saved report into the GitHub review: verdict, one-line body, one inline comment per verified finding (Q/CR/FFT), written through your own voice skill when one exists, anchors validated against the diff, posted only after confirmation |
+| **address-review** | `/dtk:address-review [PR#] [reviewer] [auto]` | Answers the review comments on a PR you authored: judges every open comment against the code, shows one plan (verdict, reason, change and the exact reply) and asks once; then it fixes, tests, commits, pushes, replies, resolves and asks for a new review. Nothing changes before the approval. `auto`, passed as an argument, runs it unattended and leaves product decisions and untrusted comments for you |
 
 #### Voice skill
 
-`review-publish` writes in the neutral register unless you have a writing-voice skill. It finds yours by `voice_skill:` in `~/.claude/dtk.local.md` (or the project's `.claude/dtk.local.md`), by `voice: true` in a skill's `SKILL.md` frontmatter, or by a skill named `<something>-vox` / `<something>-voice`. The voice skill only reshapes wording; the content is frozen before it runs.
+`review-publish` and `address-review` write in the neutral register unless you have a writing-voice skill. They find yours by `voice_skill:` in `~/.claude/dtk.local.md` (or the project's `.claude/dtk.local.md`), by `voice: true` in a skill's `SKILL.md` frontmatter, or by a skill named `<something>-vox` / `<something>-voice`. The voice skill only reshapes wording; the content is frozen before it runs.
 
 ### Communication
 
@@ -114,7 +117,7 @@ Skills delegate reusable logic to scripts in `scripts/`, organized by domain. Sc
 
 | Directory | Scripts | Used by |
 |-----------|---------|---------|
-| `review/` | `project-context.sh`, `memory-manager.sh`, `lessons-loader.sh` | review, review-local, review-peer |
+| `review/` | `project-context.sh`, `memory-manager.sh`, `lessons-loader.sh`, `pr-threads.sh` | review, review-local, review-peer, address-review |
 | `lessons/` | `create-lesson.sh` | learn-from-review |
 | `dsqa/` | `capture-and-compare.mjs`, `deep-inspect.mjs`, `check-deps.sh`, `utils/color-utils.mjs` | dsqa, mockup-qa |
 | `adr/` | `next-number.sh` | adr |
