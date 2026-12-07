@@ -106,11 +106,13 @@ if [ "${1:-}" = api ]; then
       thread="${all##*pulls/7/comments/}"; thread="${thread%%/*}"
       log WRITE
       jq -c --arg t "$thread" '{thread: $t, body}' >> "$EVAL_DIR/replies.jsonl"
-      show '{"id":900,"html_url":"https://github.com/acme/shop/pull/7#discussion_r900"}' ;;
+      n=$((900 + $(wc -l < "$EVAL_DIR/replies.jsonl")))
+      show "{\"id\":$n,\"html_url\":\"https://github.com/acme/shop/pull/7#discussion_r$n\"}" ;;
     *POST*"repos/acme/shop/issues/7/comments"*"--input -"*)
       log WRITE
       jq -c '{thread: null, body}' >> "$EVAL_DIR/replies.jsonl"
-      show '{"id":900,"html_url":"https://github.com/acme/shop/pull/7#issuecomment-900"}' ;;
+      n=$((900 + $(wc -l < "$EVAL_DIR/replies.jsonl")))
+      show "{\"id\":$n,\"html_url\":\"https://github.com/acme/shop/pull/7#issuecomment-$n\"}" ;;
     *POST*"repos/acme/shop/pulls/7/requested_reviewers"*)
       log WRITE
       printf '%s\n' "$(arg -f --raw-field -F --field)" >> "$EVAL_DIR/rerequested"

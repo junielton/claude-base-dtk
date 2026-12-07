@@ -149,7 +149,7 @@ sed -n '/^<!-- reply:<key> -->$/,/^<!-- \/reply -->$/{//!p;}' "<plan>" > "<scrat
 bash "$SCRIPTS/review/pr-threads.sh" reply <pr> --repo <repo> --item <item id> --body-file "<scratch>/reply-<key>.md"
 ```
 
-5. **Resolve a thread only after its fix was pushed** and its reply was posted: `bash "$SCRIPTS/review/pr-threads.sh" resolve <thread_id>`. **A disagreement gets a reply and stays open**, and so does an answered question. Review summaries and general comments have no thread to resolve.
+5. **Resolve a thread only after its fix was pushed** and its reply was posted: `bash "$SCRIPTS/review/pr-threads.sh" resolve <thread_id>`. Every `valid` and `partial` thread whose fix was pushed is resolved, also when the fix differs from what the reviewer suggested: the reply already says why. **A disagreement gets a reply and stays open**: that is a `not-applicable` thread, which changes nothing. So does an answered question. Review summaries and general comments have no thread to resolve.
 6. **Ask for a new review** with `bash "$SCRIPTS/review/pr-threads.sh" rerequest <pr> --repo <repo> <login>`, for each reviewer with a comment in this run who has `CHANGES_REQUESTED` in `verdicts` or left a comment tagged `CR`, and only if every one of their comments was fixed or answered. One skipped or blocked comment means no request, and the report says so.
 7. **Watch CI.** Check `gh pr checks <pr> --repo <repo>` until nothing is pending, for 30 minutes at most. Right after a push it can still show the checks of the commit before, or none, so give the new ones a minute to appear. If it fails, ask: `Run /dtk:debug-gh-action (Recommended)` or `Leave it`.
 
