@@ -158,9 +158,17 @@ config file). Every PR read CLEAN on its own; each merge could flip the next DIR
 2. **Pre-flight when overlap is heavy.** In a scratch worktree, stack the PRs locally in merge
    order (never push) and run the suite once. That surfaces every textual conflict and every
    semantic break (a duplicated fixture method, a parity test) before the first real merge.
-3. **Rebase only what goes dirty.** After each merge, re-read `mergeStateStatus` /
-   `mergeable_state` for the rest and rebase only the ones that flipped to DIRTY, with
-   `dtk:git-rebase-onto`. Never rebase the whole set up front.
+3. **Rebase only what goes dirty, but re-run CI on every sibling a merge outdated.** After
+   each merge, re-read `mergeStateStatus` / `mergeable_state` for the rest and rebase the ones
+   that flipped to DIRTY, with `dtk:git-rebase-onto`. A sibling that stays `CLEAN` is NOT
+   cleared by that: its green CI ran against the old base, and `CLEAN` only says git found no
+   textual conflict. One PR renamed a class while a sibling added a new test helper that
+   imported the old name; they shared no file, both were green and `CLEAN`, and the default
+   branch went red the moment the second one landed. File overlap does not predict this. So
+   before gating a remaining sibling, require a passing CI run on a head that contains the
+   current base tip: rebase it as well (same script) just before its own gate and wait for its
+   checks, unless a step-2 pre-flight already ran the full set, every sibling included,
+   stacked in this exact merge order. Never rebase the whole set up front.
 4. **Read the ruleset before promising approvals survive.**
    `gh api repos/<owner>/<repo>/rulesets/<id> --jq .rules`. With
    `dismiss_stale_reviews_on_push` and `require_last_push_approval` false, the author's
