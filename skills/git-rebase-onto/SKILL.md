@@ -16,10 +16,12 @@ description: >-
   branch with fewer conflicts") without naming the command. Do NOT use it for a
   plain `git rebase main` refresh of an up-to-date fork, interactive history
   cleanup unrelated to reparenting, or merge-based workflows.
-argument-hint: "[target branch to land on, e.g. origin/main] [optional: topic branch, defaults to the current one] [optional: no-push]"
+argument-hint: "[optional: target branch to land on, defaults to origin/<default branch>] [optional: topic branch, defaults to the current one] [optional: no-push]"
 ---
 
 # git rebase --onto, scripted and safe
+
+> Lessons: if a `LESSONS.md` exists in this skill's folder, read it before starting and apply its rules.
 
 ## What this skill is for
 
